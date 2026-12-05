@@ -1,5 +1,7 @@
 import os
 import subprocess
+import sys
+
 import pytest
 
 @pytest.mark.parametrize("world, model_download_source, model_store, interactive, overwrite, dryrun",[
@@ -26,7 +28,7 @@ def test_model_exist_default(world, interactive, model_download_source, model_st
     output_directory = f"{model_store}/models/x500"
 
     command = (
-    f"python simulation-gazebo "
+    f"{sys.executable} simulation-gazebo "
     f"--world {world} "
     f"--model_download_source {model_download_source} "
     f"--model_store {model_store} "
@@ -79,7 +81,7 @@ def test_model_not_exist_default(world, interactive, model_download_source, mode
     output_directory = f"{model_store}/models/x500"
 
     command = (
-    f"python simulation-gazebo "
+    f"{sys.executable} simulation-gazebo "
     f"--world {world} "
     f"--model_download_source {model_download_source} "
     f"--model_store {model_store} "
@@ -127,7 +129,7 @@ def test_model_exist_custom(world, interactive, model_download_source, model_sto
     output_directory = f"{model_store}/models/x500"
 
     command = (
-    f"python simulation-gazebo "
+    f"{sys.executable} simulation-gazebo "
     f"--world {world} "
     f"--model_download_source {model_download_source} "
     f"--model_store {model_store} "
@@ -178,7 +180,7 @@ def test_model_not_exist_custom(world, interactive, model_download_source, model
     output_directory = f"{model_store}/models/x500"
 
     command = (
-    f"python simulation-gazebo "
+    f"{sys.executable} simulation-gazebo "
     f"--world {world} "
     f"--model_download_source {model_download_source} "
     f"--model_store {model_store} "
